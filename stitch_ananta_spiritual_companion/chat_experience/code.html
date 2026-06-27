@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ananta - Chat Sanctuary</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Quicksand:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dadad9",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#271901",
+                        "tertiary": "#000000",
+                        "secondary-container": "#c7c3fe",
+                        "on-secondary-fixed": "#181445",
+                        "on-secondary-container": "#514f81",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#e3dfff",
+                        "surface-container-low": "#f3f4f3",
+                        "inverse-on-surface": "#f1f1f0",
+                        "surface-bright": "#f9f9f8",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed": "#271901",
+                        "primary-container": "#131b2e",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3130",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeeeed",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-high": "#e8e8e7",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "secondary": "#5b598c",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#c4c1fb",
+                        "background": "#f9f9f8",
+                        "surface": "#f9f9f8",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-highest": "#e2e2e2",
+                        "outline": "#76777d",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#444173",
+                        "surface-variant": "#e2e2e2",
+                        "midnight-navy": "#0A0E1A",
+                        "deep-indigo": "#1E204A",
+                        "soft-gold": "#D4AF37"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "margin-desktop": "120px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Quicksand"],
+                        "caption": ["Quicksand"],
+                        "title-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Quicksand"],
+                        "body-md": ["Quicksand"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+                    },
+                    "boxShadow": {
+                        "soft-glow": "0 0 20px rgba(212, 175, 55, 0.1)"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ananta-bubble {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        @keyframes goldPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .pulse-gold {
+            animation: goldPulse 2s infinite;
+        }
+
+        .typing-dot {
+            width: 4px;
+            height: 4px;
+            background-color: #D4AF37;
+            border-radius: 50%;
+            display: inline-block;
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .waveform-bar {
+            width: 3px;
+            background-color: #D4AF37;
+            margin: 0 1px;
+            border-radius: 10px;
+            animation: wave 1.2s infinite ease-in-out;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-midnight-navy text-surface-container-lowest font-body-md selection:bg-soft-gold/30">
+<!-- Header Section (TopAppBar Predicted) -->
+<header class="fixed top-0 w-full z-50 bg-midnight-navy/60 backdrop-blur-xl border-b border-white/5 flex justify-between items-center px-margin-mobile h-16">
+<button class="text-surface-container-lowest hover:opacity-80 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios</span>
+</button>
+<h1 class="font-display-lg text-title-md tracking-tighter text-surface-container-lowest">Ananta</h1>
+<div class="w-10 h-10 rounded-full border border-soft-gold/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A serene close-up portrait of a peaceful individual with eyes closed in meditation, surrounded by soft ethereal blue and gold lighting, ultra-minimalist aesthetic, high fashion photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvTSvdJSlluhsXsLiHGK7TYbgbZ5csNBWQKO7iQA5Y4bT789pR0juZVG1ILCK4AzSOWFkxU1h9W_6_TBz56WBhpZwVXOW821vlrFkZ0Jkf6EdqL4pMj4PPHfe-Dds7_dKWcs_2uM6k55o2SMMTVRhBzXNNZcoVS-6QUSTke4AzK6RP-ty10Tio2FEMMA_ivRZCw126OtZcck3I5KutU8nw7GLMUF3nzF6sbSDTaDLFWWlioX0cn5_j-8RAryVO4ux19jeoH74lusI"/>
+</div>
+</header>
+<!-- Main Conversation Canvas -->
+<main class="pt-24 pb-48 px-margin-mobile flex flex-col gap-lg max-w-[800px] mx-auto min-h-screen no-scrollbar">
+<!-- Welcome Message -->
+<div class="flex flex-col items-center text-center space-y-md mb-xl">
+<div class="w-16 h-16 rounded-full glass-card flex items-center justify-center mb-sm border-soft-gold/20">
+<span class="material-symbols-outlined text-soft-gold text-[32px]">auto_awesome</span>
+</div>
+<h2 class="font-title-md text-headline-lg-mobile text-white">Find your stillness.</h2>
+<p class="font-body-md text-on-surface-variant max-w-xs">Ananta is here to guide your thoughts with compassion and clarity.</p>
+</div>
+<!-- Conversation History -->
+<div class="space-y-lg">
+<!-- User Message -->
+<div class="flex justify-end w-full animate-in fade-in slide-in-from-right-4 duration-500">
+<div class="max-w-[80%] bg-deep-indigo rounded-2xl rounded-tr-none px-md py-sm shadow-lg">
+<p class="font-body-md text-white">I've been feeling a lot of pressure at work lately. It's hard to switch off my mind at night.</p>
+</div>
+</div>
+<!-- Ananta Response -->
+<div class="flex justify-start w-full animate-in fade-in slide-in-from-left-4 duration-700 delay-300">
+<div class="max-w-[85%] ananta-bubble rounded-2xl rounded-tl-none px-md py-sm shadow-soft-glow">
+<p class="font-body-md text-white/90 leading-relaxed">
+                        The mind often seeks to solve tomorrow's puzzles with today's tired energy. It is a sign of your dedication, but even the ocean finds rest at the shore. Shall we explore a grounding exercise, or would you like to speak more about what carries the most weight right now?
+                    </p>
+</div>
+</div>
+<!-- User Message 2 -->
+<div class="flex justify-end w-full animate-in fade-in slide-in-from-right-4 duration-500 delay-500">
+<div class="max-w-[80%] bg-deep-indigo rounded-2xl rounded-tr-none px-md py-sm shadow-lg">
+<p class="font-body-md text-white">I think I just need to process why I'm so anxious about the upcoming review.</p>
+</div>
+</div>
+<!-- Ananta Typing Animation -->
+<div class="flex justify-start w-full">
+<div class="ananta-bubble rounded-2xl rounded-tl-none px-md py-sm flex items-center gap-1">
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Interactive Footer Area -->
+<footer class="fixed bottom-0 w-full z-50 bg-gradient-to-t from-midnight-navy via-midnight-navy to-transparent pt-12 pb-8">
+<div class="max-w-[800px] mx-auto px-margin-mobile flex flex-col items-center gap-gutter">
+<!-- Quick Prompt Chips -->
+<div class="flex flex-wrap justify-center gap-xs mb-sm overflow-x-auto no-scrollbar py-2">
+<button class="px-md py-xs rounded-full glass-card border-white/10 text-caption text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                    I'm anxious
+                </button>
+<button class="px-md py-xs rounded-full glass-card border-white/10 text-caption text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                    Relationship problems
+                </button>
+<button class="px-md py-xs rounded-full glass-card border-white/10 text-caption text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                    Career confusion
+                </button>
+</div>
+<!-- Voice Interaction Section -->
+<div class="relative flex flex-col items-center justify-center w-full">
+<!-- Waveform Visualization -->
+<div class="flex items-center justify-center h-8 gap-[2px] opacity-0 transition-opacity duration-300" id="waveform">
+<!-- Bars generated by script -->
+</div>
+<!-- Floating Microphone -->
+<button class="w-16 h-16 bg-soft-gold rounded-full flex items-center justify-center text-midnight-navy shadow-lg transition-all active:scale-95 z-10" id="mic-btn">
+<span class="material-symbols-outlined text-[32px] font-bold" data-weight="fill">mic</span>
+</button>
+<!-- Input Minimalist -->
+<div class="mt-gutter w-full glass-card border-white/10 rounded-full px-lg py-sm flex items-center">
+<input class="bg-transparent border-none focus:ring-0 text-white placeholder:text-white/30 w-full font-body-md" placeholder="Whisper your thoughts..." type="text"/>
+<button class="text-soft-gold hover:opacity-80">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</footer>
+<!-- Bottom Navigation (Shared Component Integration) -->
+<!-- Hidden for focused chat experience but can be toggled -->
+<script>
+        // Microphone interaction and waveform simulation
+        const micBtn = document.getElementById('mic-btn');
+        const waveform = document.getElementById('waveform');
+        let isRecording = false;
+
+        // Generate waveform bars
+        for (let i = 0; i < 24; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'waveform-bar';
+            bar.style.animationDelay = `${Math.random() * 1.2}s`;
+            bar.style.opacity = Math.random() * 0.5 + 0.5;
+            waveform.appendChild(bar);
+        }
+
+        micBtn.addEventListener('click', () => {
+            isRecording = !isRecording;
+            if (isRecording) {
+                micBtn.classList.add('pulse-gold');
+                waveform.classList.remove('opacity-0');
+                waveform.classList.add('opacity-100');
+                micBtn.innerHTML = '<span class="material-symbols-outlined text-[32px] font-bold">pause</span>';
+            } else {
+                micBtn.classList.remove('pulse-gold');
+                waveform.classList.add('opacity-0');
+                waveform.classList.remove('opacity-100');
+                micBtn.innerHTML = '<span class="material-symbols-outlined text-[32px] font-bold" data-weight="fill">mic</span>';
+            }
+        });
+
+        // Simple smooth scroll to bottom for messages
+        window.scrollTo(0, document.body.scrollHeight);
+    </script>
+</body></html>

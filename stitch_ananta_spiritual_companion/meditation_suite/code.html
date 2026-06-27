@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Quicksand:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dadad9",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#271901",
+                        "tertiary": "#000000",
+                        "secondary-container": "#c7c3fe",
+                        "on-secondary-fixed": "#181445",
+                        "on-secondary-container": "#514f81",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#e3dfff",
+                        "surface-container-low": "#f3f4f3",
+                        "inverse-on-surface": "#f1f1f0",
+                        "surface-bright": "#f9f9f8",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed": "#271901",
+                        "primary-container": "#131b2e",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3130",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeeeed",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-high": "#e8e8e7",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "secondary": "#5b598c",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#c4c1fb",
+                        "background": "#f9f9f8",
+                        "surface": "#f9f9f8",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-highest": "#e2e2e2",
+                        "outline": "#76777d",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#444173",
+                        "surface-variant": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "margin-desktop": "120px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Quicksand"],
+                        "caption": ["Quicksand"],
+                        "title-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Quicksand"],
+                        "body-md": ["Quicksand"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0f172a; /* Deep Midnight Navy for the spiritual feel */
+            color: #f1f5f9;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .category-chip {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+        }
+        .category-chip.active {
+            background: rgba(227, 223, 255, 0.15);
+            border-color: #e3dfff;
+        }
+        .shadow-soft-glow {
+            box-shadow: 0 0 20px rgba(227, 223, 255, 0.05);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden selection:bg-secondary-fixed/30 selection:text-white">
+<!-- Global Background Animation -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/10 dark:bg-surface-container-lowest/10 backdrop-blur-xl border-b border-white/10 shadow-soft-glow flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary dark:text-on-primary-fixed" data-icon="menu">menu</span>
+</div>
+<h1 class="font-display-lg text-display-lg tracking-tighter text-primary dark:text-on-primary-fixed">Ananta</h1>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a serene person with soft lighting, reflecting a calm and meditative atmosphere. The background is a soft, blurred midnight navy gradient, matching the ethereal minimalism style of the Ananta app. Lighting is high-key and soft, emphasizing peace and inner clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX78RcpzmQ1H7JIRHjTuDOvyBiiOyFS5aVCSFf4hl6eP7kjI7JEao4wrAqa01--HZPai0x5lcE5bhB-glNHgmU7UoFpfAbBOy6i9faE9FZifKJy4x8qvaQ3IXyiqt-DrXLz-QAHlMhTboraziwicCYrT5ir-pE0IWS9FOPPX-G8zwl3a4G3k-wT4o6YswZlgdJZGI3YaMkWG8ucTM441vDek_DAjiAfHm5rFf_cfoA_4f91a4A-_H6o9VXw9k2gFY_xfWz_Ojqa6g"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 max-w-[800px] mx-auto px-margin-mobile">
+<!-- Header Content -->
+<section class="mb-lg text-center">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg mb-xs text-white">Meditation</h2>
+<p class="text-on-surface-variant/70 font-body-md max-w-md mx-auto">Find your center in the silence of the infinite.</p>
+</section>
+<!-- Zen Mode Toggle -->
+<div class="flex justify-center mb-lg">
+<button class="flex items-center gap-base px-md py-sm rounded-full glass-card hover:bg-white/10 transition-all active:scale-95" onclick="toggleZen()">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]" data-icon="filter_vintage">filter_vintage</span>
+<span class="font-label-md text-label-md uppercase tracking-widest text-secondary-fixed">Zen Mode</span>
+</button>
+</div>
+<!-- Categories Slider -->
+<section class="mb-xl overflow-x-auto no-scrollbar">
+<div class="flex gap-gutter pb-4">
+<button class="category-chip active px-md py-sm rounded-full whitespace-nowrap font-label-md text-label-md text-white">Guided breathing</button>
+<button class="category-chip px-md py-sm rounded-full whitespace-nowrap font-label-md text-label-md text-white/60 hover:text-white">Sleep</button>
+<button class="category-chip px-md py-sm rounded-full whitespace-nowrap font-label-md text-label-md text-white/60 hover:text-white">Stress</button>
+<button class="category-chip px-md py-sm rounded-full whitespace-nowrap font-label-md text-label-md text-white/60 hover:text-white">Bhakti</button>
+<button class="category-chip px-md py-sm rounded-full whitespace-nowrap font-label-md text-label-md text-white/60 hover:text-white">Concentration</button>
+</div>
+</section>
+<!-- Main Content - Bento Grid Layout -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter lg:gap-lg">
+<!-- Featured Card -->
+<div class="md:col-span-2 group relative h-64 rounded-xl overflow-hidden glass-card transition-transform duration-500 hover:scale-[1.01] flex flex-col justify-end p-md">
+<div class="absolute inset-0 -z-10 opacity-40">
+<img class="w-full h-full object-cover" data-alt="A tranquil landscape featuring misty mountains at dawn under a vast, star-dusted deep indigo sky. The lighting is ethereal and soft, casting a gentle glow over the peaks. The overall mood is deeply spiritual and calm, embodying the infinite peace and minimalist aesthetic of the Ananta meditation experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWfHdK5Ba0IHcIyX2lcP_zOmQ4yxBizmxNCXVtyzfzVsKcRMLK7FBq8YWdJMD4lg4_PoWXDVk57qDqdUhQASdvdemdZ90KhY5NHkb0dp_wQ1kqo9AU8JpU5GSwXvAxgw96tusigAAZ8_26vi4lqq7yA0xxSCKcfcTt4iOclObmUAtlqRGndMmWE0KSNziktm8k0zauY7RIMDSDjikjEsYqt40wzqHIMOR2MABDQCBSckvM4n25JL8AiKLkwEw6NN1jF_kECUxWsg0"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent"></div>
+<div class="relative">
+<div class="flex items-center gap-xs mb-xs">
+<span class="px-base py-1 bg-secondary-fixed/20 backdrop-blur-md rounded-full text-[10px] uppercase font-bold text-secondary-fixed tracking-tighter">Recommended</span>
+</div>
+<h3 class="font-title-md text-title-md text-white mb-xs">Echoes of Stillness</h3>
+<div class="flex items-center justify-between">
+<p class="text-white/60 font-body-md">15 minutes • Journey</p>
+<button class="w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Meditation Cards -->
+<div class="glass-card rounded-xl p-md flex flex-col items-center text-center transition-all hover:bg-white/10 group">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed/10 flex items-center justify-center mb-md group-hover:animate-float">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl" data-icon="air">air</span>
+</div>
+<h4 class="font-title-md text-title-md text-white mb-xs">Breath Awareness</h4>
+<p class="text-white/40 mb-md">5 minutes • Guided</p>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-1/3"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col items-center text-center transition-all hover:bg-white/10 group">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed/10 flex items-center justify-center mb-md group-hover:animate-float">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl" data-icon="bedtime">bedtime</span>
+</div>
+<h4 class="font-title-md text-title-md text-white mb-xs">Deep Sleep Void</h4>
+<p class="text-white/40 mb-md">10 minutes • Soundscape</p>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-2/3"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col items-center text-center transition-all hover:bg-white/10 group">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed/10 flex items-center justify-center mb-md group-hover:animate-float">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl" data-icon="self_improvement">self_improvement</span>
+</div>
+<h4 class="font-title-md text-title-md text-white mb-xs">Internal Sanctuary</h4>
+<p class="text-white/40 mb-md">15 minutes • Bhakti</p>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-full opacity-50"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col items-center text-center transition-all hover:bg-white/10 group">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed/10 flex items-center justify-center mb-md group-hover:animate-float">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl" data-icon="grain">grain</span>
+</div>
+<h4 class="font-title-md text-title-md text-white mb-xs">Pure Focus</h4>
+<p class="text-white/40 mb-md">5 minutes • Concentration</p>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-1/4"></div>
+</div>
+</div>
+</section>
+<!-- Quote Area -->
+<section class="mt-xl py-lg text-center px-md italic opacity-60 font-serif">
+<p class="text-body-lg text-white">"Silence is not the absence of sound, but the presence of self."</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/10 dark:bg-surface-container-lowest/10 backdrop-blur-2xl border-t border-white/10 shadow-lg flex justify-around items-center px-margin-mobile py-4 h-20">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="shutter_speed">shutter_speed</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container/20 text-primary dark:text-on-secondary-fixed rounded-full p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</a>
+</nav>
+<script>
+        function toggleZen() {
+            const body = document.body;
+            const isZen = body.classList.toggle('zen-mode');
+            
+            const nav = document.querySelector('nav');
+            const header = document.querySelector('header');
+            
+            if (isZen) {
+                nav.style.transform = 'translateY(100%)';
+                header.style.transform = 'translateY(-100%)';
+                nav.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                header.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+                header.style.transform = 'translateY(0)';
+            }
+        }
+
+        // Horizontal scroll for categories using mouse wheel
+        const slider = document.querySelector('.overflow-x-auto');
+        slider.addEventListener('wheel', (evt) => {
+            evt.preventDefault();
+            slider.scrollLeft += evt.deltaY;
+        });
+    </script>
+</body></html>

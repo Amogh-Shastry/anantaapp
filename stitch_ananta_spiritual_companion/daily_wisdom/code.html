@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ananta - Daily Wisdom</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Quicksand:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dadad9",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#271901",
+                        "tertiary": "#000000",
+                        "secondary-container": "#c7c3fe",
+                        "on-secondary-fixed": "#181445",
+                        "on-secondary-container": "#514f81",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#e3dfff",
+                        "surface-container-low": "#f3f4f3",
+                        "inverse-on-surface": "#f1f1f0",
+                        "surface-bright": "#f9f9f8",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed": "#271901",
+                        "primary-container": "#131b2e",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3130",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeeeed",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-high": "#e8e8e7",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "secondary": "#5b598c",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#c4c1fb",
+                        "background": "#f9f9f8",
+                        "surface": "#f9f9f8",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-highest": "#e2e2e2",
+                        "outline": "#76777d",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#444173",
+                        "surface-variant": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "margin-desktop": "120px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Quicksand"],
+                        "caption": ["Quicksand"],
+                        "title-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Quicksand"],
+                        "body-md": ["Quicksand"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+                    },
+                    "boxShadow": {
+                        "soft-glow": "0 0 30px rgba(0,0,0,0.03)"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f8; /* Warm Ivory fallback */
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/20 shadow-soft-glow">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-[800px] mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/10">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a serene person looking directly at the camera with a peaceful expression. The lighting is soft and golden, suggesting a light-mode ethereal minimalist aesthetic. The background is a clean, out-of-focus sanctuary environment with warm ivory tones and soft highlights. The overall mood is compassionate and grounded." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5bT-_F59sV-GykHRDCo6cL9DApw8XkVjQ1sxQiPWF5oVkFllHK2r2vSH5lXa5D4UgCXWhCRr-O0pMZaP2odF6ScM3eIAlUqpyct3mLBn4JORf8o56q_rSAU0NmfIwQnL76Ob3MhLuI-m9XLdjcf1B6W2cVdP6AfAikeU3L0X6rcIyoX_oHrE1BkcVtWC3SycJCjhFbN4eL5ZVpRNHbTaRNooiqp2fgVCek75OMhDmDC9yJ1qwD0uPWyUkQUk1gIY9-4i6ObW7QEo"/>
+</div>
+<h1 class="font-title-md text-title-md text-primary">Daily Wisdom</h1>
+</div>
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-300 ease-in-out">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile max-w-[800px] mx-auto space-y-lg">
+<!-- Date / Mood Chip -->
+<div class="flex justify-center fade-in">
+<span class="px-4 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/30 font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">
+                Oct 24 • Morning Reflection
+            </span>
+</div>
+<!-- Prominent Scripture Card -->
+<section class="fade-in" style="animation-delay: 0.2s;">
+<div class="relative overflow-hidden rounded-[32px] shadow-2xl min-h-[500px] flex flex-col justify-between group">
+<!-- Manuscript Background -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-[20s] ease-linear group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBylOyc9QiBkn9DOM8n3jW11bQiggTtmNJqFOXV4gN3kfn98hjJDpQ5e7TvIJo0fsCeQeO1MDXj0D5Tct67rFJWY0ndIebQ2BhvFLUs3qs0PgVaZbEmXABVBIp16nNLmRvNtCD-fkJTtg7VKebCWU9u1BViYE0PVYEIkgqDQKAK3CD7JQA_Jpa-N7KKiMd2Bn8CrnYr7WA67HwCQfjBHFpfW6faTVxb8EyxvMFIK4HnXkkAaMWBI33xuWtauSrXBWVxgSk0nLZ6pmo')">
+</div>
+<!-- Gradient Overlay for Legibility -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-tertiary-container/10 to-tertiary-container/60"></div>
+<!-- Card Content Shell -->
+<div class="relative z-10 p-lg md:p-xl flex flex-col h-full justify-between items-center text-center">
+<!-- Verse Reference -->
+<div class="mb-gutter">
+<span class="font-label-md text-label-md text-white/80 uppercase tracking-widest border-b border-white/30 pb-1">Bhagavad Gita • Chapter 2, Verse 47</span>
+</div>
+<!-- The Sacred Verse -->
+<div class="space-y-md my-auto">
+<p class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white leading-relaxed italic">
+                            "Karmaṇyevādhikāraste mā phaleṣu kadācana."
+                        </p>
+<div class="h-px w-16 bg-white/20 mx-auto"></div>
+<p class="font-body-lg text-body-lg text-white/90 leading-relaxed font-light">
+                            "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions."
+                        </p>
+</div>
+<!-- Takeaway Section -->
+<div class="glass-card mt-lg p-md rounded-2xl w-full text-left">
+<h3 class="font-label-md text-label-md text-primary mb-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">self_improvement</span>
+                            PRACTICAL TAKEAWAY
+                        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Focus entirely on the quality of your effort today. Release the anxiety of the outcome and find peace in the act of doing.
+                        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-center gap-lg mt-lg">
+<button class="flex flex-col items-center gap-1 text-white group hover:scale-110 transition-transform">
+<span class="material-symbols-outlined font-thin">bookmark</span>
+<span class="font-caption text-caption uppercase tracking-tighter opacity-70 group-hover:opacity-100">Save</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white group hover:scale-110 transition-transform">
+<span class="material-symbols-outlined font-thin">share</span>
+<span class="font-caption text-caption uppercase tracking-tighter opacity-70 group-hover:opacity-100">Share</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white group hover:scale-110 transition-transform">
+<span class="material-symbols-outlined font-thin">volume_up</span>
+<span class="font-caption text-caption uppercase tracking-tighter opacity-70 group-hover:opacity-100">Listen</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Reflection Prompt -->
+<section class="fade-in space-y-md" style="animation-delay: 0.4s;">
+<div class="text-center px-md">
+<h2 class="font-title-md text-title-md text-primary mb-sm">Today's Reflection</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[500px] mx-auto">
+                    Where in your life are you holding too tightly to a result? Can you breathe and let it go just for today?
+                </p>
+</div>
+<!-- Zen Mode Toggle -->
+<div class="flex justify-center pt-md">
+<button class="flex items-center gap-3 px-6 py-3 rounded-full border border-primary/10 bg-white shadow-soft-glow hover:bg-surface-container-low transition-colors group" id="zenModeBtn">
+<span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">auto_awesome</span>
+<span class="font-label-md text-label-md text-primary">Enter Zen Mode</span>
+</button>
+</div>
+</section>
+<!-- Related Wisdom (Bento Style Preview) -->
+<section class="fade-in pb-12" style="animation-delay: 0.6s;">
+<div class="grid grid-cols-2 gap-gutter">
+<div class="col-span-2 md:col-span-1 p-md rounded-3xl bg-surface-container-low border border-white flex flex-col justify-between h-40">
+<span class="material-symbols-outlined text-secondary">menu_book</span>
+<div>
+<p class="font-label-md text-label-md text-primary">Deep Dive</p>
+<p class="font-caption text-caption text-on-surface-variant">The Philosophy of Non-Attachment</p>
+</div>
+</div>
+<div class="col-span-1 p-md rounded-3xl bg-secondary-container/20 border border-white flex flex-col justify-between h-40">
+<span class="material-symbols-outlined text-secondary">mic</span>
+<div>
+<p class="font-label-md text-label-md text-primary">Listen</p>
+<p class="font-caption text-caption text-on-surface-variant">Chanted Verses</p>
+</div>
+</div>
+<div class="col-span-1 p-md rounded-3xl bg-tertiary-fixed/10 border border-white flex flex-col justify-between h-40">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant">history</span>
+<div>
+<p class="font-label-md text-label-md text-primary">History</p>
+<p class="font-caption text-caption text-on-surface-variant">Past Reflections</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/60 backdrop-blur-2xl border-t border-white/20 shadow-lg rounded-t-xl">
+<div class="flex justify-around items-center px-margin-mobile py-4 w-full max-w-[800px] mx-auto">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="shutter_speed">shutter_speed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container/40 text-primary rounded-full p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</a>
+</div>
+</nav>
+<!-- Zen Mode Script -->
+<script>
+        const zenBtn = document.getElementById('zenModeBtn');
+        const header = document.querySelector('header');
+        const nav = document.querySelector('nav');
+        const footerInfo = document.querySelector('section:last-of-type');
+        const reflection = document.querySelector('section:nth-of-type(2)');
+        let isZen = false;
+
+        zenBtn.addEventListener('click', () => {
+            isZen = !isZen;
+            if (isZen) {
+                header.style.opacity = '0';
+                nav.style.opacity = '0';
+                footerInfo.style.opacity = '0';
+                reflection.style.opacity = '0';
+                header.style.pointerEvents = 'none';
+                nav.style.pointerEvents = 'none';
+                zenBtn.querySelector('span:last-child').innerText = 'Exit Zen Mode';
+                document.body.style.backgroundColor = '#131b2e'; // Midnight Blue for focus
+                document.body.classList.add('dark');
+            } else {
+                header.style.opacity = '1';
+                nav.style.opacity = '1';
+                footerInfo.style.opacity = '1';
+                reflection.style.opacity = '1';
+                header.style.pointerEvents = 'auto';
+                nav.style.pointerEvents = 'auto';
+                zenBtn.querySelector('span:last-child').innerText = 'Enter Zen Mode';
+                document.body.style.backgroundColor = '#f9f9f8';
+                document.body.classList.remove('dark');
+            }
+        });
+    </script>
+</body></html>

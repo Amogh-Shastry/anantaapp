@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "target": "ES2022",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "baseUrl": "./",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "strictPropertyInitialization": false,
+    "noUncheckedIndexedAccess": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    // Resolve @ananta/* from their built dist (node_modules symlink) — run
+    // `npm run build:packages` first. Keeps shared source out of this rootDir.
+    "paths": {}
+  },
+  // prisma/seed.ts is run standalone via ts-node, not part of the Nest build.
+  "include": ["src/**/*"]
+}

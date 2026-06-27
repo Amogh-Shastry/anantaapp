@@ -1,0 +1,165 @@
+// Ananta data model. Postgres + pgvector for scripture retrieval (RAG).
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+enum AuthProvider {
+  email
+  google
+  apple
+  guest
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String?      @unique
+  passwordHash String?
+  provider     AuthProvider
+  isGuest      Boolean      @default(false)
+  displayName  String
+  avatarUrl    String?
+  tagline      String?
+
+  // Preferences
+  language             String  @default("en")
+  theme                String  @default("dark")
+  voice                String  @default("serene")
+  dailyReminderTime    String? @default("07:00")
+  notificationsEnabled Boolean @default(true)
+  reducedMotion        Boolean @default(false)
+
+  onboardingCompleted Boolean @default(false)
+
+  birthDetails  BirthDetails?
+  consent       Consent?
+  astrology     AstrologyProfile?
+  conversations Conversation[]
+  journalEntries JournalEntry[]
+  moods         MoodLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Birth details. Treated as sensitive personal data.
+model BirthDetails {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  dateOfBirth String
+  birthPlace String
+  birthTime  String?
+  latitude   Float?
+  longitude  Float?
+}
+
+model Consent {
+  id                    String  @id @default(cuid())
+  userId                String  @unique
+  user                  User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  privacyPolicyAccepted Boolean @default(false)
+  memoryEnabled         Boolean @default(false)
+  rememberLifeGoals     Boolean @default(false)
+  rememberFamilyContext Boolean @default(false)
+  rememberCareer        Boolean @default(false)
+  rememberMoodHistory   Boolean @default(false)
+  rememberPrayerRequests Boolean @default(false)
+  analyticsEnabled      Boolean @default(false)
+}
+
+/// Internally computed Vedic astrology profile. NEVER displayed by default —
+/// used only to personalize guidance. Stored as JSON; encrypt at rest in prod.
+model AstrologyProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  moonSign  String
+  nakshatra String
+  ascendant String
+  data      Json
+  computedAt DateTime @default(now())
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  language  String    @default("en")
+  messages  Message[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String // user | assistant | system
+  content        String
+  language       String       @default("en")
+  structured     Json?
+  detectedIntent String?
+  detectedEmotion String?
+  audioUrl       String?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+}
+
+/// A single indexed scripture verse with its embedding for vector search.
+/// `embedding` uses pgvector; configure dimension via EMBEDDINGS_DIM.
+model Verse {
+  id              String  @id @default(cuid())
+  source          String // bhagavad_gita | ramcharitmanas | chanakya_niti | upanishads | yoga_sutras | commentary
+  reference       String
+  chapter         String?
+  verse           String?
+  original        String?
+  transliteration String?
+  translation     String
+  language        String  @default("en")
+  takeaway        String?
+  /// Embedding vector — managed via raw SQL (Prisma has no native vector type yet).
+  embedding       Unsupported("vector")?
+
+  createdAt DateTime @default(now())
+
+  @@index([source])
+}
+
+model JournalEntry {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prompt      String?
+  mood        String?
+  /// Plaintext OR an E2EE ciphertext envelope when isEncrypted is true.
+  body        String
+  isEncrypted Boolean  @default(false)
+  wordCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model MoodLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mood      String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}

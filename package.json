@@ -1,0 +1,35 @@
+{
+  "name": "ananta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ananta — AI-powered multilingual spiritual wellness companion grounded in Sanatana Dharma.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "postinstall": "npm run build:packages",
+    "mobile": "npm run start --workspace=@ananta/mobile",
+    "mobile:web": "npm run web --workspace=@ananta/mobile",
+    "mobile:android": "npm run android --workspace=@ananta/mobile",
+    "mobile:ios": "npm run ios --workspace=@ananta/mobile",
+    "api": "npm run start:dev --workspace=@ananta/api",
+    "build:packages": "npm run build --workspace=@ananta/types --workspace=@ananta/i18n --workspace=@ananta/config",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "docker:up": "docker compose -f infra/docker-compose.yml up -d",
+    "docker:down": "docker compose -f infra/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ananta - Profile</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Quicksand:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#dadad9",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#271901",
+                      "tertiary": "#000000",
+                      "secondary-container": "#c7c3fe",
+                      "on-secondary-fixed": "#181445",
+                      "on-secondary-container": "#514f81",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary-container": "#98805d",
+                      "tertiary-fixed": "#fcdeb5",
+                      "on-primary-fixed": "#131b2e",
+                      "secondary-fixed": "#e3dfff",
+                      "surface-container-low": "#f3f4f3",
+                      "inverse-on-surface": "#f1f1f0",
+                      "surface-bright": "#f9f9f8",
+                      "on-surface": "#1a1c1c",
+                      "on-tertiary-fixed": "#271901",
+                      "primary-container": "#131b2e",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#2f3130",
+                      "primary": "#000000",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#eeeeed",
+                      "inverse-primary": "#bec6e0",
+                      "surface-container-high": "#e8e8e7",
+                      "surface-tint": "#565e74",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "secondary": "#5b598c",
+                      "on-background": "#1a1c1c",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#c4c1fb",
+                      "background": "#f9f9f8",
+                      "surface": "#f9f9f8",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-highest": "#e2e2e2",
+                      "outline": "#76777d",
+                      "on-surface-variant": "#45464d",
+                      "on-secondary-fixed-variant": "#444173",
+                      "surface-variant": "#e2e2e2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "sm": "12px",
+                      "margin-desktop": "120px",
+                      "xl": "64px",
+                      "md": "24px",
+                      "gutter": "16px",
+                      "base": "8px",
+                      "xs": "4px",
+                      "lg": "40px"
+              },
+              "fontFamily": {
+                      "label-md": ["Quicksand"],
+                      "caption": ["Quicksand"],
+                      "title-md": ["Playfair Display"],
+                      "headline-lg-mobile": ["Playfair Display"],
+                      "display-lg": ["Playfair Display"],
+                      "body-lg": ["Quicksand"],
+                      "body-md": ["Quicksand"],
+                      "headline-lg": ["Playfair Display"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .shadow-soft-glow {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+        body {
+            background-color: #fdfaf5; /* Custom Warm Ivory deeper than surface */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/20 shadow-soft-glow h-16 flex justify-between items-center px-margin-mobile">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white/40">
+<img class="w-full h-full object-cover" data-alt="A serene portrait of a person in a peaceful state of mind, captured with soft-focus lighting against a warm ivory and muted lavender background. The style is ethereal and minimalist, reflecting a calm, spiritual essence. Soft natural light illuminates their face, creating a gentle, compassionate glow. The overall aesthetic is clean, high-end, and sanctuary-like." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALzmtgddgsGsRjfDFEX24cpjdvLdWpwh5pg5HivdcwEbwf5Yp3vuMErx2G2fstjHKKbCsayzU-DkEFnQUiGaZ33TP6OVeMUCh9G4OtxyC-wr9qNVxm5uY819_BQCKjlKN-8e2FmgP3yUPqfOvJMr0dYv_wtP1V2DO2BduntyeAqxXsb1B9uE2E34tubBbaPyLojpNhvUiQvRqD4efVpC6IPG5_q_DPf5oiz_quHqI5t0cEdqsqos6NybV2VeO9SQrfLUUJeu-e2lY"/>
+</div>
+<h1 class="font-display-lg text-title-md tracking-tighter text-primary">Ananta</h1>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity p-2">settings</button>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-[800px] mx-auto space-y-lg">
+<!-- Profile Hero -->
+<section class="text-center space-y-md animate-fade-in">
+<div class="inline-block relative">
+<div class="w-32 h-32 rounded-full overflow-hidden mx-auto border-4 border-white shadow-xl">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a woman with a serene expression, surrounded by a subtle halo of warm, golden light. The background is a minimalist, textured warm ivory wall. The lighting is soft and cinematic, evoking a sense of deep inner peace and wisdom. The color palette consists of creamy whites, soft golds, and deep midnight blue accents in her attire, aligned with an ethereal minimalist brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWLeTfxbvuFoS_KqtTbkOY0oF0MSJk6nvshQqsNABobQpFW74XOweIxxM0HwJrC85yHeG0M3dAgt12C87rVVaTt-Ge7eYmfVTCE3QqPEBWGq_uBCpmL4L2TZtO-DSp__FxCo3bQUNdr_aHQZufExwijiDQSvlmNYJHZySr1YP9vy1KmfInLIyM6Wxbu4Z4rKVUmEn5A07xj9oeS-Di3wd1dCiEf8y2sXufTZjZzn4CcHG6sLibS2Xxxnp43chlMc2NZaCGblBer_s"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary text-on-secondary rounded-full p-1.5 border-2 border-white shadow-md">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h2 class="font-title-md text-headline-lg-mobile text-on-surface">Arya Veda</h2>
+<p class="font-body-md text-on-surface-variant italic opacity-80">"Seeking the silence within."</p>
+</div>
+</section>
+<!-- Journey Stats - Bento Grid -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-primary">Journey Stats</h3>
+<span class="text-caption font-caption text-secondary tracking-widest uppercase">Overview</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Streak Card -->
+<div class="glass-card p-md rounded-xl flex flex-col items-center text-center space-y-xs group hover:scale-[1.02] transition-transform duration-300">
+<span class="material-symbols-outlined text-on-tertiary-container text-[24px]">shutter_speed</span>
+<span class="font-display-lg text-title-md text-on-surface">12</span>
+<span class="font-label-md text-caption text-on-surface-variant uppercase tracking-tighter">Day Streak</span>
+</div>
+<!-- Journal Card -->
+<div class="glass-card p-md rounded-xl flex flex-col items-center text-center space-y-xs hover:scale-[1.02] transition-transform duration-300">
+<span class="material-symbols-outlined text-on-tertiary-container text-[24px]">menu_book</span>
+<span class="font-display-lg text-title-md text-on-surface">48</span>
+<span class="font-label-md text-caption text-on-surface-variant uppercase tracking-tighter">Journal Entries</span>
+</div>
+<!-- Conversations Card -->
+<div class="glass-card p-md rounded-xl flex flex-col items-center text-center space-y-xs hover:scale-[1.02] transition-transform duration-300">
+<span class="material-symbols-outlined text-on-tertiary-container text-[24px]">mic</span>
+<span class="font-display-lg text-title-md text-on-surface">156</span>
+<span class="font-label-md text-caption text-on-surface-variant uppercase tracking-tighter">Conversations</span>
+</div>
+<!-- Verses Card -->
+<div class="glass-card p-md rounded-xl flex flex-col items-center text-center space-y-xs hover:scale-[1.02] transition-transform duration-300">
+<span class="material-symbols-outlined text-on-tertiary-container text-[24px]">auto_awesome</span>
+<span class="font-display-lg text-title-md text-on-surface">24</span>
+<span class="font-label-md text-caption text-on-surface-variant uppercase tracking-tighter">Saved Verses</span>
+</div>
+</div>
+</section>
+<!-- Settings List -->
+<section class="space-y-md">
+<h3 class="font-title-md text-title-md text-primary px-2">Settings</h3>
+<div class="bg-surface-container-low/50 rounded-[2rem] p-4 space-y-2">
+<!-- Setting Item: Languages -->
+<div class="flex items-center justify-between p-4 hover:bg-white/40 rounded-2xl transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Languages</p>
+<p class="font-caption text-caption text-on-surface-variant">English (US)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<!-- Setting Item: Voice -->
+<div class="flex items-center justify-between p-4 hover:bg-white/40 rounded-2xl transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">record_voice_over</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Voice</p>
+<p class="font-caption text-caption text-on-surface-variant">Serene Whispers (AI)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<!-- Setting Item: Notifications -->
+<div class="flex items-center justify-between p-4 hover:bg-white/40 rounded-2xl transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Notifications</p>
+<p class="font-caption text-caption text-on-surface-variant">Daily reminders at 7:00 AM</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</div>
+<!-- Setting Item: Privacy -->
+<div class="flex items-center justify-between p-4 hover:bg-white/40 rounded-2xl transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Privacy</p>
+<p class="font-caption text-caption text-on-surface-variant">Manage your data sharing</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="h-[1px] bg-outline-variant/20 mx-4 my-2"></div>
+<!-- Setting Item: Data Export -->
+<div class="flex items-center justify-between p-4 hover:bg-white/40 rounded-2xl transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">download</span>
+</div>
+<p class="font-body-md text-on-surface">Data Export</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<!-- Setting Item: Delete Account -->
+<div class="flex items-center justify-between p-4 hover:bg-error-container/20 rounded-2xl transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">delete_forever</span>
+</div>
+<p class="font-body-md text-error">Delete Account</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Premium Upsell -->
+<section class="glass-card p-lg rounded-[2rem] relative overflow-hidden text-center group">
+
+<h4 class="font-title-md text-title-md text-primary mb-2">Deepen Your Practice</h4>
+<p class="font-body-md text-on-surface-variant mb-6">Unlock infinite sessions and expert-led journeys.</p>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md text-label-md hover:scale-105 transition-transform shadow-lg active:scale-95">Upgrade to Ananta Pro</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/60 backdrop-blur-2xl border-t border-white/20 shadow-lg flex justify-around items-center px-margin-mobile py-4 rounded-t-xl">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined">shutter_speed</span>
+</a>
+<!-- Discover -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+</a>
+<!-- Voice -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined">mic</span>
+</a>
+<!-- Library -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90 duration-500" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+</a>
+<!-- Profile (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container/40 text-primary rounded-full p-3 transition-all duration-500" href="#">
+<span class="material-symbols-outlined active-icon">person</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for smooth fade-in
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = `all 0.6s ease-out ${index * 0.15}s`;
+                
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+
+        // Simple toggle logic for the demo notification switch
+        const toggle = document.querySelector('input[type="checkbox"]');
+        if (toggle) {
+            toggle.addEventListener('change', function() {
+                console.log('Notification state:', this.checked);
+            });
+        }
+    </script>
+</body></html>

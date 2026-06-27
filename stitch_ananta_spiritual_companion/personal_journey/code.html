@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ananta - Personal Journey Onboarding</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Playfair Display for Titles, Quicksand for Body -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#dadad9",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#271901",
+                    "tertiary": "#000000",
+                    "secondary-container": "#c7c3fe",
+                    "on-secondary-fixed": "#181445",
+                    "on-secondary-container": "#514f81",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary-container": "#98805d",
+                    "tertiary-fixed": "#fcdeb5",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed": "#e3dfff",
+                    "surface-container-low": "#f3f4f3",
+                    "inverse-on-surface": "#f1f1f0",
+                    "surface-bright": "#f9f9f8",
+                    "on-surface": "#1a1c1c",
+                    "on-tertiary-fixed": "#271901",
+                    "primary-container": "#131b2e",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#2f3130",
+                    "primary": "#000000",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eeeeed",
+                    "inverse-primary": "#bec6e0",
+                    "surface-container-high": "#e8e8e7",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "secondary": "#5b598c",
+                    "on-background": "#1a1c1c",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#c4c1fb",
+                    "background": "#f9f9f8",
+                    "surface": "#f9f9f8",
+                    "on-primary-container": "#7c839b",
+                    "surface-container-highest": "#e2e2e2",
+                    "outline": "#76777d",
+                    "on-surface-variant": "#45464d",
+                    "on-secondary-fixed-variant": "#444173",
+                    "surface-variant": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "sm": "12px",
+                    "margin-desktop": "120px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "gutter": "16px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "label-md": ["Quicksand"],
+                    "caption": ["Quicksand"],
+                    "title-md": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Quicksand"],
+                    "body-md": ["Quicksand"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-input {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            border-color: #fcdeb5; /* tertiary-fixed (Soft Gold) */
+            box-shadow: 0 0 15px rgba(252, 222, 181, 0.3);
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .shimmer-bg {
+            background: linear-gradient(-45deg, #f9f9f8, #f3f4f3, #e8e8e7, #f9f9f8);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col items-center selection:bg-tertiary-fixed selection:text-on-tertiary-fixed shimmer-bg">
+<!-- Header Section (Implicit suppression of Shared Nav for Transactional Flow) -->
+<header class="w-full max-w-[800px] px-margin-mobile pt-lg pb-md flex justify-between items-center">
+<div class="font-display-lg text-title-md text-primary tracking-tighter">Ananta</div>
+<button class="p-2 text-on-surface-variant hover:opacity-60 transition-opacity">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<main class="w-full max-w-[500px] px-margin-mobile flex-grow flex flex-col">
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-surface-container rounded-full mb-lg overflow-hidden">
+<div class="h-full bg-tertiary-fixed w-1/4 rounded-full"></div>
+</div>
+<!-- Title & Intro -->
+<section class="mb-xl text-center">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-sm">Your Journey Begins</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Your birth details help us personalize your reflections and guidance.
+            </p>
+</section>
+<!-- Form Fields -->
+<form class="space-y-md" id="journeyForm">
+<!-- Name Input -->
+<div class="group">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-sm" for="name">Name</label>
+<div class="relative">
+<input class="w-full px-md py-4 rounded-xl glass-input font-body-md placeholder:text-outline/50" id="name" placeholder="How shall we call you?" type="text"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline/40">person</span>
+</div>
+</div>
+<!-- DOB & Birth Place Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="group">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-sm" for="dob">Date of Birth</label>
+<input class="w-full px-md py-4 rounded-xl glass-input font-body-md" id="dob" type="date"/>
+</div>
+<div class="group">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-sm" for="birthplace">Birth Place</label>
+<input class="w-full px-md py-4 rounded-xl glass-input font-body-md placeholder:text-outline/50" id="birthplace" placeholder="City of birth" type="text"/>
+</div>
+</div>
+<!-- Birth Time (Optional) -->
+<div class="group">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-sm flex justify-between" for="birthtime">
+                    Birth Time 
+                    <span class="text-caption font-caption opacity-50 uppercase tracking-widest">Optional</span>
+</label>
+<input class="w-full px-md py-4 rounded-xl glass-input font-body-md" id="birthtime" type="time"/>
+</div>
+<!-- Preferred Language -->
+<div class="group">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-sm" for="language">Preferred Language</label>
+<div class="relative">
+<select class="w-full px-md py-4 rounded-xl glass-input font-body-md appearance-none" id="language">
+<option value="en">English</option>
+<option value="sa">Sanskrit</option>
+<option value="hi">Hindi</option>
+<option value="ja">Japanese</option>
+<option value="es">Spanish</option>
+</select>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline/40 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Privacy Toggle -->
+<div class="flex items-start space-x-sm pt-sm">
+<div aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-surface-container-highest" id="privacy-toggle" onclick="togglePrivacy()" role="switch">
+<span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0" id="toggle-circle"></span>
+</div>
+<label class="font-body-md text-caption text-on-surface-variant cursor-pointer" onclick="togglePrivacy()">
+                    I agree to the <span class="underline decoration-tertiary-fixed-dim underline-offset-2">Sacred Trust Privacy Policy</span>. My data is encrypted and remains mine alone.
+                </label>
+</div>
+</form>
+<!-- Footer Actions -->
+<div class="mt-xl mb-lg pt-md">
+<button class="w-full bg-primary text-on-primary py-5 rounded-full font-label-md text-label-md shadow-lg active:scale-95 transition-all duration-300 hover:shadow-soft-glow flex justify-center items-center gap-base">
+                Create My Sanctuary
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<p class="text-center mt-md font-caption text-caption text-on-surface-variant/60">
+                You can change these details later in your Profile settings.
+            </p>
+</div>
+</main>
+<!-- Spiritual Visual: Floating Zen Circle Background (Subtle Decorative) -->
+<div class="fixed top-[-10%] right-[-10%] w-[300px] h-[300px] opacity-10 pointer-events-none">
+<svg class="w-full h-full text-tertiary-fixed fill-current" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="40" stroke="currentColor" stroke-width="0.5"></circle>
+<circle cx="50" cy="50" fill="none" r="30" stroke="currentColor" stroke-width="0.2"></circle>
+</svg>
+</div>
+<script>
+        function togglePrivacy() {
+            const toggle = document.getElementById('privacy-toggle');
+            const circle = document.getElementById('toggle-circle');
+            const isChecked = toggle.getAttribute('aria-checked') === 'true';
+            
+            if (isChecked) {
+                toggle.setAttribute('aria-checked', 'false');
+                toggle.classList.remove('bg-tertiary-fixed');
+                toggle.classList.add('bg-surface-container-highest');
+                circle.classList.remove('translate-x-5');
+                circle.classList.add('translate-x-0');
+            } else {
+                toggle.setAttribute('aria-checked', 'true');
+                toggle.classList.remove('bg-surface-container-highest');
+                toggle.classList.add('bg-tertiary-fixed');
+                circle.classList.remove('translate-x-0');
+                circle.classList.add('translate-x-5');
+            }
+        }
+
+        // Lightweight atmospheric effect: gentle input focus glows handled via Tailwind's transition/focus classes
+        // but adding a small parallax or mouse-follow effect to the background can feel spiritual
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            document.body.style.backgroundPosition = `${x * 10}% ${y * 10}%`;
+        });
+    </script>
+</body></html>

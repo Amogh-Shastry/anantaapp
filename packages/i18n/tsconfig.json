@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "composite": true,
+    // Clear inherited path aliases so @ananta/types resolves to its built dist
+    // (declaration files), not source — keeps this package's rootDir clean.
+    "paths": {}
+  },
+  "include": ["src/**/*"]
+}

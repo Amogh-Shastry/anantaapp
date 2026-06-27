@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Ananta",
+    "slug": "ananta",
+    "owner": "amoghshas3",
+    "scheme": "ananta",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#020617"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ai.ananta.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Ananta uses your microphone so you can speak your reflections aloud.",
+        "NSSpeechRecognitionUsageDescription": "Ananta transcribes your spoken words to understand and respond with care."
+      }
+    },
+    "android": {
+      "package": "ai.ananta.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#020617"
+      },
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-secure-store",
+      "expo-localization"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "eas": {
+        "projectId": "92b271f4-21ce-4926-bad4-2fec307716ab"
+      }
+    }
+  }
+}

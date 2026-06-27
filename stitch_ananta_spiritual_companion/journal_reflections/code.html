@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ananta | Journal</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Quicksand:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dadad9",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#271901",
+                        "tertiary": "#000000",
+                        "secondary-container": "#c7c3fe",
+                        "on-secondary-fixed": "#181445",
+                        "on-secondary-container": "#514f81",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#e3dfff",
+                        "surface-container-low": "#f3f4f3",
+                        "inverse-on-surface": "#f1f1f0",
+                        "surface-bright": "#f9f9f8",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed": "#271901",
+                        "primary-container": "#131b2e",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3130",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeeeed",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-high": "#e8e8e7",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "secondary": "#5b598c",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#c4c1fb",
+                        "background": "#f9f9f8",
+                        "surface": "#f9f9f8",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-highest": "#e2e2e2",
+                        "outline": "#76777d",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#444173",
+                        "surface-variant": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "margin-desktop": "120px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Quicksand"],
+                        "caption": ["Quicksand"],
+                        "title-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Quicksand"],
+                        "body-md": ["Quicksand"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .paper-bg {
+            background-color: #fdfcf8; /* Warm Ivory tone */
+        }
+        .zen-mode-active .nav-shell {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        .writing-area::placeholder {
+            font-style: italic;
+            color: rgba(0,0,0,0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="paper-bg text-on-surface font-body-md text-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/20 shadow-soft-glow h-16 flex justify-between items-center px-margin-mobile nav-shell transition-all duration-500">
+<div class="flex items-center gap-base">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-secondary-container/30">
+<img class="w-full h-full object-cover" data-alt="A soft-focus, high-end portrait of a person with a serene expression, bathed in warm, diffused morning sunlight. The lighting is ethereal and minimalist, capturing a sense of deep peace and spiritual clarity. The background is a clean, ivory-toned interior with soft shadows and organic textures. This image represents the calm, mindful user of the Ananta sanctuary app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGmSyCBAv9v63Hh9-5wWELnxTyEBXb_-rJ1eNaV8lIndgh38MgeP7g4PLOZk-Ur1YxgFhCY2XaX4Vd2LsHTjyesk6HQ8cRbl3PiK2xrKoOPTkeOcmaz9KG-4UK4p9l9DZIzY2_dnD0ij6EOy9m-PleTDJ3HVv6ybCXsLspZQQnMcTT5W1E_5fZMbVXl6ZsqpxWplfFZMzLcGi8TqkQ28ZyqlcQYdKioJ6ueKbsUD90R-ZnmEwVsC0Jufbc0ka4Js-ByaUtrh5j-Wo"/>
+</div>
+<span class="font-display-lg text-display-lg tracking-tighter text-primary">Ananta</span>
+</div>
+<h1 class="font-title-md text-title-md text-primary absolute left-1/2 -translate-x-1/2">Journal</h1>
+<button class="hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+</header>
+<main class="pt-20 pb-32 max-w-[800px] mx-auto px-margin-mobile">
+<!-- Mood Selector -->
+<section class="mb-lg animate-fade-in">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest text-center mb-md">How do you feel?</h2>
+<div class="flex justify-center gap-gutter overflow-x-auto pb-4 no-scrollbar">
+<button class="group flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">eco</span>
+</div>
+<span class="font-caption text-caption opacity-60">Peaceful</span>
+</button>
+<button class="group flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-caption text-caption text-primary">Grateful</span>
+</button>
+<button class="group flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">lightbulb</span>
+</div>
+<span class="font-caption text-caption opacity-60">Seeking</span>
+</button>
+<button class="group flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">cloud</span>
+</div>
+<span class="font-caption text-caption opacity-60">Stormy</span>
+</button>
+<button class="group flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-secondary text-2xl">self_improvement</span>
+</div>
+<span class="font-caption text-caption opacity-60">Still</span>
+</button>
+</div>
+</section>
+<!-- Writing Canvas -->
+<section class="glass-card rounded-xl p-lg mb-xl relative">
+<div class="absolute top-4 right-6 flex items-center gap-base">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs" onclick="toggleZenMode()">
+<span class="material-symbols-outlined text-sm">visibility_off</span>
+<span class="font-caption text-caption">Zen Mode</span>
+</button>
+</div>
+<div class="mb-md">
+<p class="font-title-md text-title-md italic text-primary/80 mb-xs">"What are you grateful for today?"</p>
+<div class="h-[1px] w-12 bg-secondary/30"></div>
+</div>
+<textarea class="w-full h-80 bg-transparent border-none focus:ring-0 font-body-lg text-body-lg writing-area resize-none" placeholder="The ink of the heart flows here..."></textarea>
+<div class="flex justify-between items-center mt-gutter">
+<span class="font-caption text-caption text-on-surface-variant/40">124 words • Saved just now</span>
+<button class="px-lg py-sm bg-primary text-on-primary rounded-full font-label-md text-label-md hover:opacity-90 transition-all active:scale-95 shadow-md">
+                    Complete Entry
+                </button>
+</div>
+</section>
+<!-- Previous Entries Timeline -->
+<section class="mt-xl">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Your Journey</h3>
+<button class="text-secondary font-label-md text-label-md">View All</button>
+</div>
+<div class="space-y-gutter">
+<!-- Entry 1 -->
+<div class="glass-card p-md rounded-xl flex gap-md items-start group hover:bg-white/80 transition-all">
+<div class="flex flex-col items-center min-w-[40px]">
+<span class="font-label-md text-label-md text-primary">12</span>
+<span class="font-caption text-caption text-on-surface-variant/60 uppercase">Oct</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-xs">
+<h4 class="font-label-md text-label-md text-primary">Misty Morning Realizations</h4>
+<span class="material-symbols-outlined text-secondary text-sm">eco</span>
+</div>
+<p class="text-on-surface-variant/80 line-clamp-2">Today the fog reminded me that not everything needs to be clear to be beautiful. I sat by the window and simply watched the grey dance with the trees...</p>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="glass-card p-md rounded-xl flex gap-md items-start group hover:bg-white/80 transition-all">
+<div class="flex flex-col items-center min-w-[40px]">
+<span class="font-label-md text-label-md text-primary">10</span>
+<span class="font-caption text-caption text-on-surface-variant/60 uppercase">Oct</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-xs">
+<h4 class="font-label-md text-label-md text-primary">The Silence After Rain</h4>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<p class="text-on-surface-variant/80 line-clamp-2">Gratitude isn't a feeling, it's a practice. I'm thankful for the quiet hum of the heater and the smell of jasmine tea this afternoon...</p>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="glass-card p-md rounded-xl flex gap-md items-start group hover:bg-white/80 transition-all opacity-60">
+<div class="flex flex-col items-center min-w-[40px]">
+<span class="font-label-md text-label-md text-primary">08</span>
+<span class="font-caption text-caption text-on-surface-variant/60 uppercase">Oct</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-xs">
+<h4 class="font-label-md text-label-md text-primary">Seeking Answers</h4>
+<span class="material-symbols-outlined text-secondary text-sm">lightbulb</span>
+</div>
+<p class="text-on-surface-variant/80 line-clamp-2">The noise of the city felt louder today. I am looking for ways to carry my inner temple into the crowd...</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/60 backdrop-blur-2xl rounded-t-xl border-t border-white/20 shadow-lg flex justify-around items-center px-margin-mobile py-4 nav-shell transition-all duration-500">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90">
+<span class="material-symbols-outlined">shutter_speed</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container/40 text-primary rounded-full p-3 hover:scale-110 transition-transform active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 hover:scale-110 transition-transform active:scale-90">
+<span class="material-symbols-outlined">person</span>
+</button>
+</nav>
+<script>
+        function toggleZenMode() {
+            const body = document.body;
+            body.classList.toggle('zen-mode-active');
+            
+            const isZen = body.classList.contains('zen-mode-active');
+            const zenBtn = document.querySelector('button[onclick="toggleZenMode()"]');
+            
+            if(isZen) {
+                zenBtn.innerHTML = `
+                    <span class="material-symbols-outlined text-sm">visibility</span>
+                    <span class="font-caption text-caption">Exit Zen</span>
+                `;
+            } else {
+                zenBtn.innerHTML = `
+                    <span class="material-symbols-outlined text-sm">visibility_off</span>
+                    <span class="font-caption text-caption">Zen Mode</span>
+                `;
+            }
+        }
+
+        // Simple text save indicator micro-interaction
+        const textarea = document.querySelector('textarea');
+        const statusText = document.querySelector('.font-caption.text-on-surface-variant\\/40');
+        
+        let timeout = null;
+        textarea.addEventListener('input', () => {
+            statusText.textContent = 'Typing...';
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                const words = textarea.value.trim().split(/\s+/).length;
+                statusText.textContent = `${textarea.value.length === 0 ? 0 : words} words • Saved just now`;
+            }, 1000);
+        });
+    </script>
+</body></html>
