@@ -1,0 +1,9 @@
+# Keep the EAS upload lean — these aren't needed to build the app.
+stitch_ananta_spiritual_companion/
+stitch_ananta_spiritual_companion.zip
+apps/api/
+docs/
+infra/
+.github/
+**/*.spec.ts
+**/__tests__/
