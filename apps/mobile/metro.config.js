@@ -21,4 +21,15 @@ config.resolver.nodeModulesPaths = [
 // 3. Let workspace packages (@ananta/*) resolve from source.
 config.resolver.disableHierarchicalLookup = false;
 
-module.exports = withNativeWind(config, { input: './global.css' });
+// 4. NativeWind's default cliCommand is `node <unquoted path>`, and its runner
+//    does `cliCommand.split(" ")` — which shatters any absolute path containing
+//    a space (e.g. "...\Ananta App\..."), breaking the Tailwind CLI spawn on
+//    Windows. Pass an explicitly QUOTED path: the quotes survive the split +
+//    shell rejoin so cmd.exe parses it correctly. Harmless on Linux/CI paths.
+const tailwindBin = path.join(
+  path.dirname(require.resolve('tailwindcss/package.json')),
+  require('tailwindcss/package.json').bin.tailwindcss,
+);
+const cliCommand = `node "${tailwindBin}"`;
+
+module.exports = withNativeWind(config, { input: './global.css', cliCommand });
